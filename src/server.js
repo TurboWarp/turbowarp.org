@@ -428,7 +428,7 @@ app.get('/{*_}', async (req, res, next) => {
       headers['Vary'] = 'Accept-Encoding';
     }
 
-    stats.handleServedFile(pathName);
+    stats.handleServedFile(`/${path.relative(req.root, foundFile.path)}`);
 
     res.sendFile(filePath, {
       headers,
